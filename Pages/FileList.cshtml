@@ -1,0 +1,40 @@
+@page
+@model FileListModel
+@{
+    ViewData["Title"] = "Uploaded Files";
+}
+
+<div class="container mt-4">
+    <h2>Uploaded Files</h2>
+    
+    @if (Model.Files.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>Size</th>
+                    <th>Date Uploaded</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var file in Model.Files)
+                {
+                    <tr>
+                        <td>@file.Name</td>
+                        <td>@file.SizeFormatted</td>
+                        <td>@file.DateCreated.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        <td>
+                            <a href="@Url.Content("~/uploads/" + file.Name)" class="btn btn-sm btn-outline-primary" target="_blank">Download</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No files have been uploaded yet.</p>
+    }
+</div>
